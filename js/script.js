@@ -11,20 +11,27 @@
 
   const COLORS = {
     Rose: '#E8B4BC', Bleu: '#2F5D8C', Noir: '#14181B', Blanc: '#F4F4F2',
-    Gris: '#8A8D91', Argent: '#C7C9CC', Or: '#D4AF37', Rouge: '#C0392B'
+    Gris: '#8A8D91', Argent: '#C7C9CC', Or: '#D4AF37', Rouge: '#C0392B',
+    Lavande: '#C9B8D8', Sauge: '#B7C9B1', 'Bleu brume': '#A8C3D9',
+    'Bleu profond': '#243B5A', 'Orange cosmique': '#E86A33', Bordeaux: '#6E1F2A',
+    'Titane naturel': '#C2BCB2', 'Titane bleu': '#5B6E7A', 'Titane noir': '#3C3C3E',
+    'Titane blanc': '#E8E6E1', 'Titane désert': '#C9A77C', Platine: '#D8D5CE',
+    "Vert d'eau": '#A8C6C0'
   };
 
   const BASE = 'assets/boutique/';
   const PRODUCTS = [
-    { n: 'iPhone 12 Pro Max', c: 'iphone', i: BASE + 'iPhone 12 Pro Max.jpeg', o: ['128GB', '256GB', '512GB'], k: ['Rose', 'Bleu', 'Noir'] },
-    { n: 'iPhone 13', c: 'iphone', t: 'Populaire', i: BASE + 'iPhone 13.jpeg', o: ['128GB', '256GB'], k: ['Bleu', 'Noir', 'Blanc'] },
-    { n: 'iPhone 13 Pro', c: 'iphone', i: BASE + 'iPhone 13 Pro.jpeg', o: ['128GB', '256GB', '512GB'], k: ['Gris', 'Argent', 'Or'] },
-    { n: 'iPhone 15', c: 'iphone', i: BASE + 'iphone15.jpeg', o: ['128GB', '256GB', '512GB'], k: ['Noir', 'Bleu', 'Rose'] },
-    { n: 'iPhone 16', c: 'iphone', i: BASE + 'iphone16.jpeg', o: ['256GB', '512GB', '1TB'], k: ['Blanc', 'Noir', 'Bleu'] },
-    { n: 'iPhone 16 Pro Max', c: 'iphone', t: 'Nouveauté', i: BASE + 'Iphone 16 Pro Max - 256GB.jpeg', o: ['256GB', '512GB', '1TB'], k: ['Blanc', 'Noir', 'Bleu'] },
-    { n: 'Ordinateur HP', c: 'ordinateurs', t: 'Promo', i: BASE + 'hp.jpeg', o: ['8GB RAM - 256GB SSD', '16GB RAM - 512GB SSD', '32GB RAM - 1TB SSD'], k: ['Noir', 'Argent', 'Bleu'] },
-    { n: 'ThinkPad', c: 'ordinateurs', i: BASE + 'thinkpad.jpeg', o: ['16GB RAM - 512GB SSD', '32GB RAM - 1TB SSD', '64GB RAM - 2TB SSD'], k: ['Noir', 'Gris', 'Rouge'] },
-    { n: 'Ordinateur Windows', c: 'ordinateurs', i: BASE + 'windows.jpeg', o: ['8GB RAM - 256GB SSD', '16GB RAM - 512GB SSD'], k: ['Noir', 'Blanc', 'Argent'] },
+    { n: 'iPhone 18 Pro', c: 'iphone', t: 'Nouveauté', i: BASE + 'iphone18pro.png', o: ['256GB', '512GB', '1TB'], k: ['Bordeaux', 'Noir', 'Argent'] },
+    { n: 'iPhone 18', c: 'iphone', t: 'Nouveau', i: BASE + 'iphone18.png', o: ['128GB', '256GB', '512GB'], k: ['Bleu', 'Lavande', 'Noir'] },
+    { n: 'iPhone 17 Pro', c: 'iphone', t: 'Populaire', i: BASE + 'iphone17pro.png', o: ['256GB', '512GB', '1TB'], k: ['Orange cosmique', 'Bleu profond', 'Argent'] },
+    { n: 'iPhone 17', c: 'iphone', i: BASE + 'iphone17.png', o: ['128GB', '256GB', '512GB'], k: ['Lavande', 'Bleu brume', 'Sauge', 'Noir'] },
+    { n: 'iPhone 16 Pro Max', c: 'iphone', i: BASE + 'iphone16promax.png', o: ['256GB', '512GB', '1TB'], k: ['Titane désert', 'Titane naturel', 'Titane noir'] },
+    { n: 'iPhone 16', c: 'iphone', i: BASE + 'iphone16.png', o: ['128GB', '256GB', '512GB'], k: ['Bleu', "Vert d'eau", 'Rose', 'Noir'] },
+    { n: 'iPhone 15 Pro', c: 'iphone', i: BASE + 'iphone15pro.png', o: ['128GB', '256GB', '512GB'], k: ['Titane naturel', 'Titane bleu', 'Titane noir'] },
+    { n: 'iPhone 15', c: 'iphone', i: BASE + 'iphone15.png', o: ['128GB', '256GB', '512GB'], k: ['Bleu', 'Rose', 'Noir'] },
+    { n: 'Ordinateur HP', c: 'ordinateurs', t: 'Promo', i: BASE + 'hp-elitebook.png', o: ['8GB RAM - 256GB SSD', '16GB RAM - 512GB SSD', '32GB RAM - 1TB SSD'], k: ['Argent', 'Noir', 'Bleu'] },
+    { n: 'ThinkPad', c: 'ordinateurs', i: BASE + 'thinkpad-z13.png', o: ['16GB RAM - 512GB SSD', '32GB RAM - 1TB SSD', '64GB RAM - 2TB SSD'], k: ['Noir', 'Gris', 'Rouge'] },
+    { n: 'Ordinateur Windows', c: 'ordinateurs', i: BASE + 'surface-laptop.png', o: ['8GB RAM - 256GB SSD', '16GB RAM - 512GB SSD'], k: ['Platine', 'Noir', 'Bleu'] },
     { n: 'Enceinte JBL', c: 'accessoires', t: 'Populaire', i: BASE + 'gbl1.jpeg', o: ['Standard', 'Pro', 'Max'], k: ['Noir', 'Rouge', 'Bleu'] }
   ];
 
@@ -47,7 +54,7 @@
     saveCart();
   };
 
-  const featured = PRODUCTS[5];
+  const featured = PRODUCTS[0];
   const featuredChoice = { o: featured.o[0], k: featured.k[0] };
 
   function drawFeatured() {
