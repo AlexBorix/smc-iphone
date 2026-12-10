@@ -21,18 +21,18 @@
 
   const BASE = 'assets/boutique/';
   const PRODUCTS = [
-    { n: 'iPhone 18 Pro', c: 'iphone', t: 'Nouveauté', i: BASE + 'iphone18pro.png', o: ['256GB', '512GB', '1TB'], k: ['Bordeaux', 'Noir', 'Argent'] },
+    { n: 'iPhone 18 Pro', c: 'iphone', t: 'Nouveauté', i: BASE + 'iphone18pro.webp', o: ['256GB', '512GB', '1TB'], k: ['Bordeaux', 'Noir', 'Argent'] },
     { n: 'iPhone 18', c: 'iphone', t: 'Nouveau', i: BASE + 'iphone18.png', o: ['128GB', '256GB', '512GB'], k: ['Bleu', 'Lavande', 'Noir'] },
     { n: 'iPhone 17 Pro', c: 'iphone', t: 'Populaire', i: BASE + 'iphone17pro.png', o: ['256GB', '512GB', '1TB'], k: ['Orange cosmique', 'Bleu profond', 'Argent'] },
-    { n: 'iPhone 17', c: 'iphone', i: BASE + 'iphone17.png', o: ['128GB', '256GB', '512GB'], k: ['Lavande', 'Bleu brume', 'Sauge', 'Noir'] },
+    { n: 'iPhone 17', c: 'iphone', i: BASE + 'iphone17.webp', o: ['128GB', '256GB', '512GB'], k: ['Lavande', 'Bleu brume', 'Sauge', 'Noir'] },
     { n: 'iPhone 16 Pro Max', c: 'iphone', i: BASE + 'iphone16promax.png', o: ['256GB', '512GB', '1TB'], k: ['Titane désert', 'Titane naturel', 'Titane noir'] },
     { n: 'iPhone 16', c: 'iphone', i: BASE + 'iphone16.png', o: ['128GB', '256GB', '512GB'], k: ['Bleu', "Vert d'eau", 'Rose', 'Noir'] },
     { n: 'iPhone 15 Pro', c: 'iphone', i: BASE + 'iphone15pro.png', o: ['128GB', '256GB', '512GB'], k: ['Titane naturel', 'Titane bleu', 'Titane noir'] },
     { n: 'iPhone 15', c: 'iphone', i: BASE + 'iphone15.png', o: ['128GB', '256GB', '512GB'], k: ['Bleu', 'Rose', 'Noir'] },
-    { n: 'Ordinateur HP', c: 'ordinateurs', t: 'Promo', i: BASE + 'hp-elitebook.png', o: ['8GB RAM - 256GB SSD', '16GB RAM - 512GB SSD', '32GB RAM - 1TB SSD'], k: ['Argent', 'Noir', 'Bleu'] },
-    { n: 'ThinkPad', c: 'ordinateurs', i: BASE + 'thinkpad-z13.png', o: ['16GB RAM - 512GB SSD', '32GB RAM - 1TB SSD', '64GB RAM - 2TB SSD'], k: ['Noir', 'Gris', 'Rouge'] },
-    { n: 'Ordinateur Windows', c: 'ordinateurs', i: BASE + 'surface-laptop.png', o: ['8GB RAM - 256GB SSD', '16GB RAM - 512GB SSD'], k: ['Platine', 'Noir', 'Bleu'] },
-    { n: 'Enceinte JBL', c: 'accessoires', t: 'Populaire', i: BASE + 'gbl1.jpeg', o: ['Standard', 'Pro', 'Max'], k: ['Noir', 'Rouge', 'Bleu'] }
+    { n: 'Ordinateur HP', c: 'ordinateurs', t: 'Promo', i: BASE + 'hp-elitebook.webp', o: ['8GB RAM - 256GB SSD', '16GB RAM - 512GB SSD', '32GB RAM - 1TB SSD'], k: ['Argent', 'Noir', 'Bleu'] },
+    { n: 'ThinkPad', c: 'ordinateurs', i: BASE + 'thinkpad-z13.webp', o: ['16GB RAM - 512GB SSD', '32GB RAM - 1TB SSD', '64GB RAM - 2TB SSD'], k: ['Noir', 'Gris', 'Rouge'] },
+    { n: 'Ordinateur Windows', c: 'ordinateurs', i: BASE + 'surface-laptop.webp', o: ['8GB RAM - 256GB SSD', '16GB RAM - 512GB SSD'], k: ['Platine', 'Noir', 'Bleu'] },
+    { n: 'Enceinte JBL', c: 'accessoires', t: 'Populaire', i: BASE + 'gbl1.webp', o: ['Standard', 'Pro', 'Max'], k: ['Noir', 'Rouge', 'Bleu'] }
   ];
 
   let cart = [];
@@ -150,7 +150,7 @@
         <div class="product-media">
           ${product.t ? `<span class="product-tag">${esc(product.t)}</span>` : ''}
           <span class="product-index" aria-hidden="true">${String(index + 1).padStart(2, '0')}</span>
-          <img class="product-front" src="${esc(product.i)}" alt="${esc(product.n)}" loading="lazy">
+          <img class="product-front" src="${esc(product.i)}" alt="${esc(product.n)}" loading="lazy" decoding="async">
           ${product.b ? `<img class="product-back" data-back-img src="${esc(product.b)}" alt="" aria-hidden="true" loading="lazy" decoding="async">
           <button class="media-view-toggle" type="button" data-view aria-pressed="false" aria-label="Voir le dos" hidden>Dos</button>` : ''}
         </div>
@@ -200,7 +200,7 @@
     const { product, o, k, q } = current;
     $('#pmb').innerHTML = `
       <div class="product-modal-media">
-        <img class="product-front" src="${esc(product.i)}" alt="${esc(product.n)}">
+        <img class="product-front" src="${esc(product.i)}" alt="${esc(product.n)}" decoding="async">
         ${product.b ? `<img class="product-back" data-back-img src="${esc(product.b)}" alt="" aria-hidden="true" decoding="async">
         <button class="media-view-toggle" type="button" data-view aria-pressed="false" aria-label="Voir le dos" hidden>Dos</button>` : ''}
       </div>
@@ -407,6 +407,19 @@
         heroVisual.style.setProperty('--my', '0');
       });
     }
+  }
+
+  const navDropdown = $('.nav-dropdown');
+  if (navDropdown) {
+    document.addEventListener('click', event => {
+      if (!navDropdown.contains(event.target)) navDropdown.removeAttribute('open');
+    });
+    navDropdown.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => navDropdown.removeAttribute('open'));
+    });
+    addEventListener('keydown', event => {
+      if (event.key === 'Escape') navDropdown.removeAttribute('open');
+    });
   }
 
   const menuToggle = $('.menu-toggle');

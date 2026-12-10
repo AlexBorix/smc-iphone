@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://alexborix.github.io/smc-iphone/sitemap.xml
