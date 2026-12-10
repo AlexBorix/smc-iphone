@@ -54,6 +54,50 @@
     saveCart();
   };
 
+  function bindBackImage(media) {
+    if (!media || media.dataset.backBound === 'true') return;
+    const back = media.querySelector('[data-back-img]');
+    const toggle = media.querySelector('[data-view]');
+    if (!back || !toggle) return;
+    media.dataset.backBound = 'true';
+
+    const show = () => {
+      back.hidden = false;
+      toggle.hidden = false;
+      media.dataset.backReady = 'true';
+    };
+    const hide = () => {
+      back.hidden = true;
+      toggle.hidden = true;
+      media.classList.remove('is-back');
+      media.dataset.backReady = 'false';
+    };
+
+    if (back.complete) {
+      if (back.naturalWidth > 0) show();
+      else hide();
+      return;
+    }
+    back.addEventListener('load', show, { once: true });
+    back.addEventListener('error', hide, { once: true });
+  }
+
+  function setView(media, back) {
+    if (!media) return;
+    media.classList.toggle('is-back', back);
+    const toggle = media.querySelector('[data-view]');
+    if (!toggle) return;
+    toggle.textContent = back ? 'Face' : 'Dos';
+    toggle.setAttribute('aria-pressed', String(back));
+    toggle.setAttribute('aria-label', back ? 'Voir la face avant' : 'Voir le dos');
+  }
+
+  function toggleView(button) {
+    const media = button.closest('.product-media, .hero-product-media, .product-modal-media');
+    if (!media) return;
+    setView(media, !media.classList.contains('is-back'));
+  }
+
   const featured = PRODUCTS[0];
   const featuredChoice = { o: featured.o[0], k: featured.k[0] };
 
@@ -62,6 +106,17 @@
     $('#hm').textContent = `${featuredChoice.o} · ${featuredChoice.k}`;
     $('#himg').src = featured.i;
     $('#himg').alt = `${featured.n} ${featuredChoice.k}`;
+
+    const heroMedia = $('.hero-product-media');
+    const heroBack = $('#hback');
+    const heroToggle = $('#hview');
+    if (heroBack) {
+      heroBack.src = featured.b || '';
+      heroBack.alt = '';
+    }
+    if (heroToggle) heroToggle.hidden = !featured.b;
+    setView(heroMedia, false);
+    if (featured.b) bindBackImage(heroMedia);
 
     $('#hs').innerHTML = featured.o.map(option =>
       `<button class="chip ${option === featuredChoice.o ? 'is-active' : ''}" type="button" data-o="${esc(option)}">${esc(option)}</button>`
@@ -75,6 +130,7 @@
   $('.hero-product').addEventListener('click', event => {
     const button = event.target.closest('button');
     if (!button) return;
+    if ('view' in button.dataset) return toggleView(button);
     if (button.dataset.o) featuredChoice.o = button.dataset.o;
     if (button.dataset.k) featuredChoice.k = button.dataset.k;
     if (button.id === 'hadd') {
@@ -94,7 +150,9 @@
         <div class="product-media">
           ${product.t ? `<span class="product-tag">${esc(product.t)}</span>` : ''}
           <span class="product-index" aria-hidden="true">${String(index + 1).padStart(2, '0')}</span>
-          <img src="${esc(product.i)}" alt="${esc(product.n)}" loading="lazy">
+          <img class="product-front" src="${esc(product.i)}" alt="${esc(product.n)}" loading="lazy">
+          ${product.b ? `<img class="product-back" data-back-img src="${esc(product.b)}" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <button class="media-view-toggle" type="button" data-view aria-pressed="false" aria-label="Voir le dos" hidden>Dos</button>` : ''}
         </div>
         <div class="product-info">
           <p class="product-meta">${esc(product.c === 'ordinateurs' ? 'Ordinateur' : product.c === 'accessoires' ? 'Audio' : 'iPhone')} · Sur devis</p>
@@ -109,6 +167,8 @@
         </div>
       </article>`;
   }).join('');
+
+  $$('.product-media', grid).forEach(bindBackImage);
 
   function setFilter(filter) {
     $$('.filter').forEach(button => button.classList.toggle('is-active', button.dataset.filter === filter));
@@ -131,7 +191,7 @@
 
   function openProduct(index) {
     const product = PRODUCTS[index];
-    current = { product, o: product.o[0], k: product.k[0], q: 1 };
+    current = { product, o: product.o[0], k: product.k[0], q: 1, view: 'front' };
     drawProduct();
     productDialog.showModal();
   }
@@ -139,7 +199,11 @@
   function drawProduct() {
     const { product, o, k, q } = current;
     $('#pmb').innerHTML = `
-      <img src="${esc(product.i)}" alt="${esc(product.n)}">
+      <div class="product-modal-media">
+        <img class="product-front" src="${esc(product.i)}" alt="${esc(product.n)}">
+        ${product.b ? `<img class="product-back" data-back-img src="${esc(product.b)}" alt="" aria-hidden="true" decoding="async">
+        <button class="media-view-toggle" type="button" data-view aria-pressed="false" aria-label="Voir le dos" hidden>Dos</button>` : ''}
+      </div>
       <div class="modal-info">
         <h3>${esc(product.n)}</h3>
         <p>${esc(o)} · ${esc(k)}</p>
@@ -161,9 +225,15 @@
         </div>
         <p class="modal-note">Le prix, le stock et le délai sont confirmés sur WhatsApp avant tout engagement.</p>
       </div>`;
+
+    const media = $('.product-modal-media', $('#pmb'));
+    bindBackImage(media);
+    setView(media, current.view === 'back');
   }
 
   grid.addEventListener('click', event => {
+    const viewButton = event.target.closest('[data-view]');
+    if (viewButton) return toggleView(viewButton);
     const button = event.target.closest('[data-index]');
     if (button) openProduct(Number(button.dataset.index));
   });
@@ -172,6 +242,12 @@
     if (event.target === productDialog || event.target.closest('[data-x]')) return productDialog.close();
     const button = event.target.closest('button');
     if (!button) return;
+    if ('view' in button.dataset) {
+      const media = button.closest('.product-modal-media');
+      current.view = media.classList.contains('is-back') ? 'front' : 'back';
+      setView(media, current.view === 'back');
+      return;
+    }
     if (button.dataset.o) current.o = button.dataset.o;
     if (button.dataset.k) current.k = button.dataset.k;
     if (button.dataset.q) current.q = Math.max(1, current.q + Number(button.dataset.q));

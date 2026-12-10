@@ -109,6 +109,8 @@
           <div class="hero-product-media">
             <span class="hero-watermark" aria-hidden="true">SMC</span>
             <img id="himg" alt="iPhone 18 Pro">
+            <img class="hero-back" id="hback" data-back-img alt="" aria-hidden="true">
+            <button class="media-view-toggle" type="button" id="hview" data-view aria-pressed="false" aria-label="Voir le dos" hidden>Dos</button>
           </div>
           <div class="hero-product-info">
             <div>
@@ -217,7 +219,7 @@
       <details class="product-credits">
         <summary>Crédits visuels</summary>
         <ul>
-          <li>Illustrations iPhone — <a href="https://commons.wikimedia.org/wiki/File:IPhone_15_Vector.svg" target="_blank" rel="noopener">15</a>, <a href="https://commons.wikimedia.org/wiki/File:IPhone_15_Pro_Vector.svg" target="_blank" rel="noopener">15 Pro</a>, <a href="https://commons.wikimedia.org/wiki/File:IPhone_16_Vector.svg" target="_blank" rel="noopener">16</a>, <a href="https://commons.wikimedia.org/wiki/File:IPhone_16_Pro_Max_Vector.svg" target="_blank" rel="noopener">16 Pro Max</a>, <a href="https://commons.wikimedia.org/wiki/File:IPhone_17_Vector.svg" target="_blank" rel="noopener">17</a>, <a href="https://commons.wikimedia.org/wiki/File:IPhone_17_Pro_Vector.svg" target="_blank" rel="noopener">17 Pro</a> et <a href="https://commons.wikimedia.org/wiki/File:IPhone_18_Pro_Vector.svg" target="_blank" rel="noopener">18 Pro</a> — <a href="https://commons.wikimedia.org/wiki/User:TheGoldenBox" target="_blank" rel="noopener">Rafael Fernandez</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>, Wikimedia Commons. iPhone 18 : visuel indicatif dérivé de l'illustration iPhone 17.</li>
+          <li>Visuels iPhone — fournis par le client.</li>
           <li>HP EliteBook 840 G8 — <a href="https://commons.wikimedia.org/wiki/File:HP_EliteBook_840_G8.png" target="_blank" rel="noopener">Infinatious</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>, Wikimedia Commons.</li>
           <li>ThinkPad Z13 Gen 1 — <a href="https://commons.wikimedia.org/wiki/File:Thinkpad_Z13_Gen_1.png" target="_blank" rel="noopener">Lemonix1004</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a>, Wikimedia Commons.</li>
           <li>Surface Laptop — <a href="https://commons.wikimedia.org/wiki/File:SurfaceLaptop.png" target="_blank" rel="noopener">WikIan</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>, Wikimedia Commons.</li>
@@ -363,31 +365,60 @@
         <p class="section-label"><span>SMC</span> Modèles en sourcing</p>
         <div class="auto-model-grid" aria-label="Modèles de véhicules disponibles sur sourcing">
           <a class="auto-model-card" data-wa="Bonjour SMC INTERNATIONAL BUSINESS, je suis intéressé par le Mercedes-AMG GLE 53 V6 2021. Pouvez-vous me confirmer la disponibilité, l'état et le prix ?">
-            <span class="auto-model-brand">Mercedes-Benz</span>
-            <strong>AMG GLE 53</strong>
-            <span class="auto-model-spec">V6 · 2021 · SUV premium</span>
-            <span class="auto-model-cta">Demander <span aria-hidden="true">↗</span></span>
+            <span class="auto-model-media">
+              <img src="assets/automobile/mercedes-amg-gle-53-2021.jpg" alt="Mercedes-AMG GLE 53 Coupé 2021" loading="lazy" decoding="async">
+            </span>
+            <span class="auto-model-body">
+              <span class="auto-model-brand">Mercedes-Benz</span>
+              <strong>AMG GLE 53</strong>
+              <span class="auto-model-spec">V6 · 2021 · SUV premium</span>
+              <span class="auto-model-cta">Demander <span aria-hidden="true">↗</span></span>
+            </span>
           </a>
           <a class="auto-model-card" data-wa="Bonjour SMC INTERNATIONAL BUSINESS, je suis intéressé par la Mercedes C300. Pouvez-vous me confirmer la disponibilité, l'état et le prix ?">
-            <span class="auto-model-brand">Mercedes-Benz</span>
-            <strong>C300</strong>
-            <span class="auto-model-spec">Berline · Confort &amp; performance</span>
-            <span class="auto-model-cta">Demander <span aria-hidden="true">↗</span></span>
+            <span class="auto-model-media">
+              <img src="assets/automobile/mercedes-c300.jpg" alt="Mercedes-Benz C300 AMG Line" loading="lazy" decoding="async">
+            </span>
+            <span class="auto-model-body">
+              <span class="auto-model-brand">Mercedes-Benz</span>
+              <strong>C300</strong>
+              <span class="auto-model-spec">Berline · Confort &amp; performance</span>
+              <span class="auto-model-cta">Demander <span aria-hidden="true">↗</span></span>
+            </span>
           </a>
           <a class="auto-model-card" data-wa="Bonjour SMC INTERNATIONAL BUSINESS, je suis intéressé par la Toyota Land Cruiser Prado. Pouvez-vous me confirmer la disponibilité, l'état et le prix ?">
-            <span class="auto-model-brand">Toyota</span>
-            <strong>Land Cruiser Prado</strong>
-            <span class="auto-model-spec">4x4 · Fiabilité &amp; terrain</span>
-            <span class="auto-model-cta">Demander <span aria-hidden="true">↗</span></span>
+            <span class="auto-model-media">
+              <img src="assets/automobile/toyota-land-cruiser-prado.jpg" alt="Toyota Land Cruiser Prado" loading="lazy" decoding="async">
+            </span>
+            <span class="auto-model-body">
+              <span class="auto-model-brand">Toyota</span>
+              <strong>Land Cruiser Prado</strong>
+              <span class="auto-model-spec">4x4 · Fiabilité &amp; terrain</span>
+              <span class="auto-model-cta">Demander <span aria-hidden="true">↗</span></span>
+            </span>
           </a>
           <a class="auto-model-card" data-wa="Bonjour SMC INTERNATIONAL BUSINESS, je suis intéressé par la Toyota Fortuner V6 2026. Pouvez-vous me confirmer la disponibilité, l'état et le prix ?">
-            <span class="auto-model-brand">Toyota</span>
-            <strong>Fortuner V6</strong>
-            <span class="auto-model-spec">2026 · SUV familial 4x4</span>
-            <span class="auto-model-cta">Demander <span aria-hidden="true">↗</span></span>
+            <span class="auto-model-media">
+              <img src="assets/automobile/toyota-fortuner-v6-2026.jpg" alt="Toyota Fortuner, illustration" loading="lazy" decoding="async">
+            </span>
+            <span class="auto-model-body">
+              <span class="auto-model-brand">Toyota</span>
+              <strong>Fortuner V6</strong>
+              <span class="auto-model-spec">2026 · SUV familial 4x4</span>
+              <span class="auto-model-cta">Demander <span aria-hidden="true">↗</span></span>
+            </span>
           </a>
         </div>
       </div>
+      <details class="auto-credits">
+        <summary>Crédits visuels modèles</summary>
+        <ul>
+          <li>AMG GLE 53 2021 — <a href="https://commons.wikimedia.org/wiki/File:Mercedes-Benz_GLE-Klasse_Coup%C3%A9_(C167)_GLE_53_AMG_(2021)_(54170819939).jpg" target="_blank" rel="noopener">Alexander Migl</a>, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a>, Wikimedia Commons.</li>
+          <li>Mercedes C300 — <a href="https://commons.wikimedia.org/wiki/File:2022_Mercedes-Benz_C300_AMG_Line_Premium_-_1999cc_2.0_(258PS)_Petrol_-_Obsidian_Black_-_02-2024,_Front.jpg" target="_blank" rel="noopener">Thomas Rund</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, Wikimedia Commons.</li>
+          <li>Land Cruiser Prado — <a href="https://commons.wikimedia.org/wiki/File:TOYOTA_LAND_CRUISER_PRADO_(J150)_China.jpg" target="_blank" rel="noopener">Wikimedia Commons contributor</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>.</li>
+          <li>Fortuner (illustration) — <a href="https://commons.wikimedia.org/wiki/File:2021_Toyota_Fortuner_GR_Sport_2.8_4WD.jpg" target="_blank" rel="noopener">Wikimedia Commons contributor</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>.</li>
+        </ul>
+      </details>
 
       <div class="assurance auto-assurance" data-reveal>
         <div>
